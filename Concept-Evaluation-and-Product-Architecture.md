@@ -1,65 +1,38 @@
-# Task 1: Weights for each objective
-weights = {
-    "security": 8,
-    "user-friendly": 9,
-    "features": 5,
-    "affordability": 7,
-    "material sustainability": 6
-}
-
-# Task 2: Pugh chart using symbolic scores
-score_values = {
-    "++": 2,
-    "+": 1,
-    "0": 0,
-    "-": -1,
-    "--": -2,
-    "DATUM": 0  # DATUM treated as 0
-}
-
-pugh_chart = {
-    "Design 1": {
-        "security": "+",
-        "user-friendly": "+",
-        "features": "+",
-        "affordability": "-",
-        "material sustainability": "-"
-    },
-    "Design 2": {
-        "security": "DATUM",
-        "user-friendly": "-",
-        "features": "+",
-        "affordability": "0",
-        "material sustainability": "+"
-    },
-    "Design 3": {
-        "security": "-",
-        "user-friendly": "-",
-        "features": "0",
-        "affordability": "+",
-        "material sustainability": "0"
-    },
-    "Design 4": {
-        "security": "++",
-        "user-friendly": "+",
-        "features": "++",
-        "affordability": "+",
-        "material sustainability": "+"
-    }
-}
-
-# Task 3: Justifications for each score
-justifications = {
-    "Design 1": {
-        "security": "It is better than datum",
-        "user-friendly": "It is better than datum",
-        "features": "It is better than datum",
-        "affordability": "It is less efficient than datum",
-        "material sustainability": "It is less efficient than datum"
-    },
-    "Design 2": {
-        "security": "Datum",
-        "user-friendly": "It is less efficient than datum",
-        "features": "It is better than datum",
-        "affordability": "Datum",
-        "material sustainability":
+| Objectives              | Weights |
+|-------------------------|---------|
+| Security                | 8       |
+| User-friendly           | 9       |
+| Features                | 5       |
+| Affordability           | 7       |
+| Material sustainability | 6       || Design Objectives        | Weights | Design 1 | Design 2 | Design 3 | Design 4 |
+|--------------------------|---------|----------|----------|----------|----------|
+| Security                 | 8       | +        | DATUM    | -        | ++       |
+| User-friendly            | 9       | +        | -        | -        | +        |
+| Features                 | 5       | +        | +        | 0        | ++       |
+| Affordability            | 7       | -        | 0        | +        | +        |
+| Material sustainability  | 6       | -        | +        | 0        | +        |
+| Score(+)                 |         | 3        | 2        | 1        | 5        |
+| Score(-)                 |         | 2        | 1        | 2        | 0        |
+| Total Score              |         | 21       | 17       | 10       | 70       |
+| Design No | Objective              | Score Allocated | Justification for the Score                     |
+|-----------|------------------------|------------------|-------------------------------------------------|
+| 1         | Security               | +                | It is better than datum                         |
+|           | User-friendly          | +                | It is better than datum                         |
+|           | Features               | +                | It is better than datum                         |
+|           | Affordability          | -                | It is less efficient than datum                 |
+|           | Material sustainability| -                | It is less efficient than datum                 |
+| 2         | Security               | DATUM            | Datum                                           |
+|           | User-friendly          | -                | It is less efficient than datum                 |
+|           | Features               | +                | It is better than datum                         |
+|           | Affordability          | 0                | Datum                                           |
+|           | Material sustainability| +                | It is better than datum                         |
+| 3         | Security               | -                | It is less efficient than datum                 |
+|           | User-friendly          | -                | It is less efficient than datum                 |
+|           | Features               | 0                | Datum                                           |
+|           | Affordability          | +                | It is better than datum                         |
+|           | Material sustainability| 0                | Datum                                           |
+| 4         | Security               | ++               | It is more safer than datum                     |
+|           | User-friendly          | +                | It is more easier to use than datum             |
+|           | Features               | ++               | It is profitably than datum                     |
+|           | Affordability          | +                | It is better than datum                         |
+|           | Material sustainability| +                | It is cost effective than datum                 |
