@@ -1,4 +1,4 @@
-# Define the weights for each design objective
+# Task 1: Weights for each objective
 weights = {
     "security": 8,
     "user-friendly": 9,
@@ -7,11 +7,17 @@ weights = {
     "material sustainability": 6
 }
 
-# Define the scores using symbolic representation and corresponding values
-score_values = {"++": 2, "+": 1, "0": 0, "-": -1, "--": -2}
+# Task 2: Pugh chart using symbolic scores
+score_values = {
+    "++": 2,
+    "+": 1,
+    "0": 0,
+    "-": -1,
+    "--": -2,
+    "DATUM": 0  # DATUM treated as 0
+}
 
-# Define the Pugh chart scores for each design
-design_scores = {
+pugh_chart = {
     "Design 1": {
         "security": "+",
         "user-friendly": "+",
@@ -20,7 +26,7 @@ design_scores = {
         "material sustainability": "-"
     },
     "Design 2": {
-        "security": "0",
+        "security": "DATUM",
         "user-friendly": "-",
         "features": "+",
         "affordability": "0",
@@ -30,4 +36,30 @@ design_scores = {
         "security": "-",
         "user-friendly": "-",
         "features": "0",
-        "aff
+        "affordability": "+",
+        "material sustainability": "0"
+    },
+    "Design 4": {
+        "security": "++",
+        "user-friendly": "+",
+        "features": "++",
+        "affordability": "+",
+        "material sustainability": "+"
+    }
+}
+
+# Task 3: Justifications for each score
+justifications = {
+    "Design 1": {
+        "security": "It is better than datum",
+        "user-friendly": "It is better than datum",
+        "features": "It is better than datum",
+        "affordability": "It is less efficient than datum",
+        "material sustainability": "It is less efficient than datum"
+    },
+    "Design 2": {
+        "security": "Datum",
+        "user-friendly": "It is less efficient than datum",
+        "features": "It is better than datum",
+        "affordability": "Datum",
+        "material sustainability":
