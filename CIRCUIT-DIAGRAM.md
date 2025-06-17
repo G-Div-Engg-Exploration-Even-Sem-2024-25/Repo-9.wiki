@@ -1,92 +1,43 @@
 ![WhatsApp Image 2025-05-03 at 10 53 41_fa284d6b](https://github.com/user-attachments/assets/4a5691d4-b0d9-40be-8e77-067ad84cd88f)
-#include "Arduino.h"
-#include "LiquidCrystal.h"
-#include "IRremote.h"
-#include "Servo.h"
+
+
 
 
 // Pin Definitions
-#define LCD_PIN_RS	8
-#define LCD_PIN_E	7
-#define LCD_PIN_DB4	2
-#define LCD_PIN_DB5	4
-#define LCD_PIN_DB6	5
-#define LCD_PIN_DB7	6
-#define SERVO9G_PIN_SIG	9
+const int irSensorPin = 3;   // IR Sensor OUT pin
+const int relayIN1 = 8;      // Relay Channel 1
+const int relayIN2 = 9;      // Relay Channel 2
 
+void setup() {
+  // Initialize serial monitor (optional, for debugging)
+  Serial.begin(9600);
 
+  // Pin modes
+  pinMode(irSensorPin, INPUT);
+  pinMode(relayIN1, OUTPUT);
+  pinMode(relayIN2, OUTPUT);
 
-
-const int servo9gRestPosition   = 20;  //Starting position
-const int servo9gTargetPosition = 150; //Position when event is detected
-
-LiquidCrystal lcd(LCD_PIN_RS,LCD_PIN_E,LCD_PIN_DB4,LCD_PIN_DB5,LCD_PIN_DB6,LCD_PIN_DB7);
-IRsend ir_led;
-Servo servo9g;
-
-
-
-const int timeout = 10000;       //define timeout of 10 sec
-char menuOption = 0;
-long time0;
-
-
-void setup() 
-{
-    
-    Serial.begin(9600);
-    while (!Serial) ; // wait for serial port to connect. Needed for native USB
-    Serial.println("start");
-    
-    
-lcd.begin(16, 2);
-    servo9g.attach(SERVO9G_PIN_SIG);
-    servo9g.write(servo9gRestPosition);
-    delay(100);
-    servo9g.detach();
-    menuOption = menu();
-    
+  // Make sure motor is OFF initially (HIGH = OFF for active LOW relay)
+  digitalWrite(relayIN1, HIGH);
+  digitalWrite(relayIN2, HIGH);
 }
 
+void loop() {
+  // Read IR sensor
+  int irValue = digitalRead(irSensorPin);
+  Serial.print("IR Sensor Value: ");
+  Serial.println(irValue);
 
-void loop() 
-{
-    
-    
-    if(menuOption == '1') {
-    
-    lcd.setCursor(0, 0);
-    lcd.print("Circuito Rocks !");
-    
-    lcd.noDisplay();
-    delay(500);
-    
-    lcd.display();
-    delay(500);
-    }
-    else if(menuOption == '2') {
-    
-lcd.noDisplay();
-    delay(500);
-   
-    lcd.display();
-    delay(500);
-    }
-    else if(menuOption == '2') {
-    
-    ir_led.sendSony(0xa90, 12);          
-    delay(1000);                              
+  // Active LOW IR sensor: LOW = object detected
+  if (irValue == HIGH) {
+    // Object detected → turn ON motor via relay (LOW = ON for active LOW relay)
+    digitalWrite(relayIN1, LOW);
+    digitalWrite(relayIN2, LOW);
+  } else {
+    // No object → turn OFF motor
+    digitalWrite(relayIN1, HIGH);
+    digitalWrite(relayIN2, LOW);
+  }
 
-    }
-    else if(menuOption == '3') {
-        servo9g.write(servo9gTargetPosition);      delay(500);                              
-    delay(500);                              
-    servo9g.detach();                    
-    }
-    
-    if (millis() - time0 > timeout)
-    {
-        menuOption = menu();
-    }
-    
+  delay(100); // Small delay for stability
 }
